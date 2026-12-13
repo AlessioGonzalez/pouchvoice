@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+video/salida/
+video/narracion/tr/
+video/linea.js
+*.mp4
+!docs/PouchVoice-video.mp4
