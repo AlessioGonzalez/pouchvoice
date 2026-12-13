@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# PouchVoice: escuchar y crear voces en local.
+#   pouchvoice escuchar <analizar|identificar|registrar|biblioteca|poblar> ...
+#   pouchvoice <disenar|clonar|decir|historia|doblar|voces|borrar|efectos> ...
+set -euo pipefail
+SRC="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+PY="${POUCHVOICE_HOME:-$HOME/.local/share/pouchvoice}/venv/bin/python"
+[ -x "$PY" ] || { echo "PouchVoice no está instalado: ejecuta $SRC/instalar.sh" >&2; exit 1; }
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+if [ "${1:-}" = "escuchar" ]; then shift; exec "$PY" -I "$SRC/scripts/escuchar.py" "$@"; fi
+exec "$PY" -I "$SRC/scripts/voces.py" "$@"

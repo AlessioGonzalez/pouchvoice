@@ -1,0 +1,9 @@
+Esta voz no existe.
+La ha creado PouchVoice, en este Mac, a partir de una sola frase.
+Es un estudio de voz completo que funciona en local: sin cuenta, sin suscripción y sin enviar tu audio a ningún servidor.
+Escucha cualquier vídeo: separa la voz de la música, transcribe cada palabra y reconoce quién habla.
+Diseña voces nuevas solo con describirlas.
+Y clona una voz únicamente con permiso: sin consentimiento por escrito, no empieza.
+Lee textos largos, cuenta historias a varias voces y dobla vídeos, encajando cada frase en su sitio.
+Todo sale listo para publicar.
+PouchVoice. Tu estudio de voz, en local.
