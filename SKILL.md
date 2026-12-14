@@ -5,7 +5,7 @@ description: Estudio de voz local y gratis en el Mac (chip de Apple). Escucha v�
 
 # PouchVoice
 
-Todo funciona en local con el comando `pouchvoice`, sin cuentas ni pagos. Los modelos de voz se descargan la primera vez (unos 3,5 GB cada uno) y quedan en la caché de Hugging Face. Las voces guardadas están en `~/.local/share/pouchvoice/voces/`.
+Todo funciona en local con el comando `pouchvoice`, sin cuentas ni pagos. Los modelos de voz se descargan la primera vez (unos 8,5 GB cada uno) y quedan en la caché de Hugging Face. Las voces guardadas están en `~/.local/share/pouchvoice/voces/`.
 
 Si `pouchvoice` no existe, instálalo: `bash instalar.sh` dentro de la carpeta de esta skill. Escuchar necesita también PouchScribe (comando `pouchscribe`).
 

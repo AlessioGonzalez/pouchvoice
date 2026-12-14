@@ -2,7 +2,9 @@
 
 Estudio de voz **local y gratis** para Mac con chip de Apple: escucha vídeos y crea voces sin cuentas, sin créditos y sin subir nada. Funciona como comando (`pouchvoice`) y como skill para agentes de IA (Claude Code y cualquier host de Agent Skills).
 
-**[Leer el informe técnico](docs/informe.md)** · [versión web con vídeo](docs/index.html) · [vídeo en MP4](docs/PouchVoice-video.mp4)
+**[Web del proyecto](https://alessiogonzalez.github.io/pouchvoice/)** · [informe técnico](docs/informe.md) ([versión web](https://alessiogonzalez.github.io/pouchvoice/informe.html)) · [vídeo en MP4](docs/PouchVoice-video.mp4)
+
+**¿Quieres montarlo tú desde cero?** Sigue la guía [Replicar PouchVoice desde cero](docs/replicar.md), también en [PDF descargable](docs/PouchVoice-replicar-desde-cero.pdf) y en [versión web](https://alessiogonzalez.github.io/pouchvoice/replicar.html): requisitos, instalación pieza a pieza, pruebas, problemas frecuentes y el código completo.
 
 | Qué hace | Orden |
 |---|---|
@@ -20,7 +22,7 @@ Toda salida queda cerca de -14 LUFS (±1) con el pico real por debajo de -1,5 dB
 
 ## Requisitos
 
-- Mac con chip de Apple (probado en M5 con 24 GB) y unos 10 GB libres para modelos.
+- Mac con chip de Apple (probado en M5 con 24 GB) y unos 18 GB libres: los dos modelos de voz ocupan unos 8,5 GB cada uno.
 - [Homebrew](https://brew.sh).
 - [PouchScribe](https://github.com/AlessioGonzalez/pouchscribe) para la transcripción.
 

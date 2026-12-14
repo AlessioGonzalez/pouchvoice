@@ -1,6 +1,6 @@
 # Estudio de voz local en macOS con Qwen3-TTS en MLX: diseño, clonación con permiso, lectura, historias, doblaje y escucha de vídeos sin cuenta ni API
 
-**Fecha:** 2026-12-13 · **Versión del informe:** 1.1 · **Autor:** Alessio Gonzalez · **Licencia:** MIT
+**Fecha:** 2026-12-13 · **Versión del informe:** 1.2 · **Autor:** Alessio Gonzalez · **Licencia:** MIT
 
 ![Las ocho escenas del vídeo de PouchVoice, renderizado en local con su propia voz](figuras/escenas.jpg)
 
@@ -224,17 +224,18 @@ bash scripts/pruebas.sh ~/pruebas-pouchvoice
 
 **Punto de retorno:** `rm -rf ~/pruebas-pouchvoice`. El script borra la voz de prueba que crea.
 
-### 3.9 Generar esta página
-**Por qué:** el informe en Markdown es la fuente única, y la página se genera desde él. **Tiempo:** ~5 s.
+### 3.9 Generar esta página y la guía para replicarlo
+**Por qué:** el informe en Markdown es la fuente única, y su página se genera desde él. La web del proyecto (`docs/index.html`) está escrita a mano y no se regenera. La guía «Replicar PouchVoice desde cero» sale de `docs/replicar.md`. **Tiempo:** ~5 s el informe y ~10 s la guía con su PDF.
 
 ```bash
-python3 -I ~/.claude/skills/informe-cientifico/md2html.py docs/informe.md docs/index.html
+python3 -I ~/.claude/skills/informe-cientifico/md2html.py docs/informe.md docs/informe.html
 python3 -I scripts/portada.py
+~/.local/share/pouchframes/venv/bin/python -I scripts/replicar.py --pdf
 ```
 
-**Resultado esperado:** `docs/index.html` con los botones, la instalación y el vídeo en la cabecera. **Comprobación:** abrir `docs/index.html` en el navegador.
+**Resultado esperado:** `docs/informe.html` con los botones, la instalación y el vídeo en la cabecera; `docs/replicar.html` y `docs/PouchVoice-replicar-desde-cero.pdf` con el código actual en el apéndice. El PDF necesita Playwright con Chromium, que ya trae el entorno de PouchFrames. **Comprobación:** abrir los dos HTML y el PDF.
 
-**Punto de retorno:** `git checkout docs/index.html`.
+**Punto de retorno:** `git checkout docs/informe.html docs/replicar.html docs/PouchVoice-replicar-desde-cero.pdf`.
 
 ## 4. Resultados
 ### 4.1 Pruebas
@@ -361,6 +362,7 @@ El código se escribió con ayuda de Claude Code. El diseño, las pruebas y las 
 - **S4.** `scripts/pruebas.sh`: las pruebas del apartado 4.
 - **S5.** `scripts/portada.py`: añade los botones, la instalación y el vídeo a la cabecera de esta página.
 - **S6.** `SKILL.md`: instrucciones para usarlo como skill de un agente de IA.
+- **S7.** `docs/replicar.md` y `scripts/replicar.py`: guía para replicar el proyecto desde cero, en HTML y en PDF.
 
 ## Apéndice A. Árbol de archivos
 ```text
@@ -372,10 +374,13 @@ pouchvoice/
 │   ├── voces.py          diseñar, clonar, decir, historia, doblar, efectos
 │   ├── escuchar.py       analizar, identificar, registrar, biblioteca, poblar
 │   ├── pruebas.sh
-│   └── portada.py
+│   ├── portada.py
+│   └── replicar.py       guía en HTML y PDF
 ├── docs/
-│   ├── informe.md · index.html
-│   ├── PouchVoice-video.mp4
+│   ├── index.html        web del proyecto
+│   ├── informe.md · informe.html
+│   ├── replicar.md · replicar.html · PouchVoice-replicar-desde-cero.pdf
+│   ├── PouchVoice-video.mp4 · PouchVoice-poster.jpg
 │   └── figuras/
 └── video/
     ├── narracion/guion.txt
@@ -387,5 +392,6 @@ pouchvoice/
 ## Registro de cambios
 | Versión | Fecha | Cambios | Revisó |
 |---|---|---|---|
+| 1.2 | 2026-12-14 | Nueva web del proyecto en `docs/index.html`; el informe pasa a `docs/informe.html`. Guía para replicarlo desde cero (`docs/replicar.md`, HTML y PDF). Tamaño de los modelos de voz corregido en `SKILL.md`, `README.md` e `instalar.sh` (8,5 GB cada uno, no 3,5) | Autor, nivel R1 |
 | 1.1 | 2026-12-13 | Pico real corregido (P7 pasa a Superada y cubre 29 salidas). AAC con el codificador de Apple. Tope de duración por frase. `borrar` quita la huella. Pruebas repetidas con el código final | Autor, nivel R1 |
 | 1.0 | 2026-12-13 | Primera versión | Autor, nivel R1 |

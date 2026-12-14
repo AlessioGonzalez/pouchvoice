@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Instala PouchVoice: entorno de Python con MLX, modelos de escucha y el comando `pouchvoice`.
 #   ./instalar.sh            instala o repara
-#   ./instalar.sh --modelos  además descarga ya los modelos de voz (unos 7 GB)
+#   ./instalar.sh --modelos  además descarga ya los modelos de voz (unos 17 GB)
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 BASE="${POUCHVOICE_HOME:-$HOME/.local/share/pouchvoice}"

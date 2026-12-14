@@ -1,7 +1,7 @@
-"""Pone la portada en docs/index.html: título corto, botones de descarga, instalación y vídeo con voz.
+"""Pone la portada en docs/informe.html: título corto, botones de descarga, instalación y vídeo con voz.
 
 Uso: python3 -I scripts/portada.py
-Antes: python3 -I <skill informe-cientifico>/md2html.py docs/informe.md docs/index.html
+Antes: python3 -I <skill informe-cientifico>/md2html.py docs/informe.md docs/informe.html
 Se puede ejecutar varias veces: cada vez sustituye la portada anterior, no la duplica.
 """
 import base64
@@ -11,7 +11,7 @@ import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
-page_path = root / 'docs/index.html'
+page_path = root / 'docs/informe.html'
 video = root / 'docs/PouchVoice-video.mp4'
 poster = root / 'video/poster.jpg'
 guion = root / 'video/narracion/guion.txt'
@@ -44,6 +44,8 @@ intro = f'''<!-- portada:inicio -->
 <div class="cta">
 <a class="download" href="{repo}/archive/refs/heads/main.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Descargar el proyecto</a>
 <a class="ghost" href="{repo}">Ver el código en GitHub</a>
+<a class="ghost" href="./PouchVoice-replicar-desde-cero.pdf" download>Guía para replicarlo (PDF)</a>
+<a class="ghost" href="./index.html">Volver a la web</a>
 </div>
 <p class="package">PouchVoice {version} · Para macOS con chip de Apple · ZIP del repositorio, sin modelos (se descargan al instalar)<br>Probado en un Mac con chip M5 y 24 GB. Sin cuenta, sin API y sin enviar audio a ningún servidor.</p>
 <details class="install" open><summary>Empezar en 3 pasos</summary>
@@ -76,13 +78,13 @@ page = page.replace('</style>', style + '</style>', 1)
 # 2. cabecera: título corto y el largo como entradilla
 head = re.compile(r'(<div class="hero-in"><p class="kicker">[^<]*</p>\n)<h1[^>]*>.*?</h1>(?:<p class="lead">.*?</p>)?\n', re.S)
 if not head.search(page):
-    sys.exit('No encuentro la cabecera del informe en docs/index.html')
+    sys.exit('No encuentro la cabecera del informe en docs/informe.html')
 page = head.sub(lambda m: m.group(1) + '<h1>PouchVoice</h1><p class="lead">' + html.escape(title, quote=False) + '</p>\n', page, count=1)
 # 3. botones, instalación y vídeo, justo antes de la figura de la cabecera
 page = re.sub(r'<!-- portada:inicio -->.*?<!-- portada:fin -->\n', '', page, flags=re.S)
 anchor = '</p>\n<figure>'
 if page.count('<p class="meta">') != 1 or anchor not in page:
-    sys.exit('No encuentro la figura de la cabecera en docs/index.html')
+    sys.exit('No encuentro la figura de la cabecera en docs/informe.html')
 page = page.replace(anchor, '</p>\n' + intro + '<figure>', 1)
 page_path.write_text(page, encoding='utf-8')
 print('Portada actualizada en', page_path.relative_to(root))
