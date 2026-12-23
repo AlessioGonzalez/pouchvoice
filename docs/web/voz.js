@@ -52,6 +52,14 @@
     catch { getSelection().selectAllChildren(c); b.textContent = 'Usa ⌘C'; }
     setTimeout(() => { b.textContent = 'Copiar'; }, 1800);
   };
+  // Lo que suena ahora mismo, para la cabeza 3D: energía, apertura, silbido y redondez en el instante pedido.
+  const habla = {};
+  for (const k in window.HABLA) habla[k] = Uint8Array.from(atob(window.HABLA[k]), c => c.charCodeAt(0));
+  window.vozAhora = atras => {
+    const o = habla[`${st.voz}-${st.ef}`], x = (audio.currentTime - atras) * 40, k = Math.floor(x), f = x - k;
+    const lee = j => audio.paused || x < 0 || !o ? 0 : ((o[k * 4 + j] || 0) * (1 - f) + (o[k * 4 + 4 + j] || 0) * f) / 255;
+    return {voz: st.voz, ef: st.ef, suena: !audio.paused, pos: audio.currentTime / (audio.duration || voces[st.voz].dura), nivel: lee(0), abre: lee(1), silbo: lee(2), redondo: lee(3)};
+  };
   carga(false);
 })();
 
