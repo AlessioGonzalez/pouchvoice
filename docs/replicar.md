@@ -68,15 +68,11 @@ df -h ~ | tail -1                                 # espacio libre
 
 Si solo quieres usarlo, esto basta.
 
-### 3.1 Instala PouchScribe
+### 3.1 PouchScribe, el transcriptor
 
-```bash
-git clone https://github.com/AlessioGonzalez/pouchscribe.git
-cd pouchscribe
-bash instalar.sh
-```
+Todavía no es público, así que puedes seguir sin él. Funcionan diseñar voces, leer textos y contar historias. No funcionan `escuchar analizar` ni `doblar`, y para clonar tienes que escribir tú el texto de la grabación con `--texto-ref`.
 
-**Comprobación:** `command -v pouchscribe` muestra una ruta.
+**Comprobación:** si ya lo tienes, `command -v pouchscribe` muestra una ruta.
 
 ### 3.2 Descarga e instala PouchVoice
 
@@ -103,7 +99,7 @@ Aquí construyes el proyecto tú. Cada paso dice por qué existe, qué hacer y c
 brew install uv ffmpeg yt-dlp
 ```
 
-**Comprobación:** `uv --version`, `ffmpeg -version` y `yt-dlp --version` responden. Instala también PouchScribe como en el apartado 3.1.
+**Comprobación:** `uv --version`, `ffmpeg -version` y `yt-dlp --version` responden. PouchScribe es opcional (apartado 3.1).
 
 ### 4.2 Carpetas
 
@@ -356,7 +352,7 @@ La última línea debe ser `R|fin|ok`. Si repites las pruebas en otro Mac, anota
 |---|---|---|
 | `pouchvoice: command not found` | `~/.local/bin` no está en el `PATH` | Añade `export PATH="$HOME/.local/bin:$PATH"` a `~/.zshrc` y abre otra terminal |
 | `PouchVoice necesita un Mac con chip de Apple` | El Mac es Intel, o la terminal corre con Rosetta | `uname -m` debe decir `arm64`. MLX no funciona en Intel |
-| `Falta PouchScribe` | No está instalado el transcriptor | Instálalo como en el apartado 3.1 |
+| `Falta PouchScribe` | No está instalado el transcriptor | Mira en el apartado 3.1 qué funciona sin él |
 | La primera frase tarda varios minutos | Se están descargando o cargando los modelos de voz | Es normal la primera vez. Descárgalos antes con `instalar.sh --modelos` |
 | Una frase tarda mucho o se alarga | El modelo no cerró la frase | El tope de duración la repite una vez. Si persiste, acorta la frase |
 | Una marca en inglés suena mal | El modelo la lee con reglas del español | Escríbela como se pronuncia solo en el texto que lees, por ejemplo «Páuch Vóis» |

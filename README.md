@@ -24,7 +24,7 @@ Toda salida queda cerca de -14 LUFS (±1) con el pico real por debajo de -1,5 dB
 
 - Mac con chip de Apple (probado en M5 con 24 GB) y unos 18 GB libres: los dos modelos de voz ocupan unos 8,5 GB cada uno.
 - [Homebrew](https://brew.sh).
-- [PouchScribe](https://github.com/AlessioGonzalez/pouchscribe) para la transcripción.
+- PouchScribe para la transcripción. Todavía no es público. Sin él puedes diseñar voces, leer textos y contar historias, pero no analizar ni doblar vídeos, y para clonar escribes tú el texto con `--texto-ref`.
 
 ## Instalar
 

@@ -65,7 +65,7 @@ if video.exists() and poster.exists():
 <a href="./{video.name}">Descargar el vídeo en MP4</a>
 </video>
 <details class="install" id="film-transcript"><summary>Transcripción de la narración</summary>
-<p>La voz del vídeo es «narrador», una voz diseñada con PouchVoice a partir de una descripción: no es la voz de ninguna persona real.</p>
+<p>Las dos primeras frases las dice «narrador», una voz diseñada con PouchVoice a partir de una descripción: no es la voz de ninguna persona real. El resto lo dice una voz clonada con permiso.</p>
 <ol>{texto}</ol>
 </details>
 </section>

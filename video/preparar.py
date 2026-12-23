@@ -1,6 +1,6 @@
 """Prepara el vídeo de PouchVoice: línea de tiempo, subtítulos, envolventes, música y efectos.
 
-Lee narracion/l1..l9.wav (generadas con `pouchvoice decir narrador`) y sus transcripciones
+Lee narracion/l1..l9.wav (las graba generar.sh con dos voces) y sus transcripciones
 narracion/tr/l*.json, y escribe:
   linea.js          window.LINEA con escenas, frases, palabras, envolventes y efectos
   audio/musica.wav  música original sintetizada por código (sin muestras)
@@ -34,7 +34,7 @@ ESCENAS = [
     ('local', [3], 0.4, 0.8, 8.4),
     ('escuchar', [4], 0.4, 1.0, 9.0),
     ('disenar', [5], 0.4, 2.6, 6.6),
-    ('clonar', [6], 0.4, 1.4, 7.8),
+    ('clonar', [6], 0.4, 3.4, 7.8),
     ('historias', [7], 0.4, 1.2, 8.4),
     ('publicar', [8], 0.4, 1.8, 4.8),
     ('final', [9], 0.5, 3.0, 7.2),
@@ -272,21 +272,33 @@ def efectos(L: dict) -> np.ndarray:
     return out
 
 
+def marcas(L: dict) -> dict:
+    """Instantes de las palabras que mueven la imagen y los efectos."""
+    def en(frase: int, raiz: str, borde: str = 's') -> float:
+        return next(w[borde] for w in L['palabras'][frase - 1] if norm(w['w']).startswith(raiz))
+    m = {
+        'creado': en(2, 'la'), 'tecleo': en(2, 'pouchvoice'),
+        'cuenta': en(3, 'cuenta'), 'suscripcion': en(3, 'suscripcion'), 'enviar': en(3, 'enviar'),
+        'separa': en(4, 'separa'), 'transcribe': en(4, 'transcribe'), 'reconoce': en(4, 'reconoce'),
+        'permiso': en(6, 'permiso'), 'con_permiso': en(6, 'empieza', 'e') + 0.2,
+        'historias': en(7, 'cuenta'), 'dobla': en(7, 'dobla'), 'encajando': en(7, 'encajando'),
+        'listo': en(8, 'listo'), 'tu': en(9, 'tu'), 'local': en(9, 'local'),
+    }
+    m['clonada'] = m['con_permiso'] + 1.3
+    return {k: round(v, 3) for k, v in m.items()}
+
+
 def eventos(L: dict) -> None:
     """Instantes de los efectos; las escenas animan lo mismo en esos instantes (ver escenas.js)."""
-    esc = {e['id']: e['s'] for e in L['escenas']}
-    pops, teclas = [], []
-    teclas += [esc['gancho'] + 4.4 + k * 0.05 for k in range(len('voz grave y cálida, narrador de documental'))]
-    pops += [(esc['local'] + 3.2 + k * 0.5, 760 + k * 120) for k in range(3)]
-    pops += [(esc['escuchar'] + 6.2, 990)]
+    esc, m = {e['id']: e['s'] for e in L['escenas']}, marcas(L)
+    teclas = [m['tecleo'] + k * 0.05 for k in range(len('voz grave y cálida, narrador de documental'))]
     teclas += [esc['disenar'] + 0.3 + k * 0.03 for k in range(len('pouchvoice disenar narrador "voz grave, cálida, de documental"'))]
-    pops += [(esc['disenar'] + 3.6, 1040)]
-    teclas += [esc['clonar'] + 0.3 + k * 0.035 for k in range(len('pouchvoice clonar mi-voz grabacion.m4a'))]
-    pops += [(esc['clonar'] + 1.9, 330)]
-    teclas += [esc['clonar'] + 2.6 + k * 0.022 for k in range(len('  --permiso "Es mi voz, la grabé yo"'))]
-    pops += [(esc['clonar'] + 4.9, 1320)]
-    pops += [(esc['historias'] + 0.6 + k * 0.35, 700 + 60 * k) for k in range(5)]
-    pops += [(esc['publicar'] + 2.3, 1180)]
+    teclas += [esc['clonar'] + 0.3 + k * 0.035 for k in range(len('pouchvoice clonar mi-voz nota.m4a'))]
+    teclas += [m['con_permiso'] + k * 0.022 for k in range(len(' --permiso "Es mi voz, la grabé yo"'))]
+    pops = [(m['cuenta'], 760), (m['suscripcion'], 880), (m['enviar'], 1000), (m['reconoce'], 990),
+            (esc['disenar'] + 3.6, 1040), (m['permiso'], 330), (m['clonada'], 1320), (m['listo'], 1180)]
+    pops += [(m['historias'] + k * 0.22, 700 + 60 * k) for k in range(4)]
+    L['marcas'] = m
     L['pops'] = [(round(t, 3), f) for t, f in pops]
     L['teclas'] = [round(t, 3) for t in teclas]
 
