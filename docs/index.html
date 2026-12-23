@@ -19,7 +19,9 @@
 <link rel="icon" type="image/svg+xml" href="web/logo.svg">
 <link rel="preload" href="web/Boldonse-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web/voz.css">
+<noscript><style>.pista,.ajustes,.orden:has(#orden){display:none}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PouchVoice","applicationCategory":"MultimediaApplication","operatingSystem":"macOS","description":"Estudio de voz local para Mac con chip de Apple: diseña, clona con permiso, lee, dobla y escucha vídeos.","license":"https://opensource.org/license/mit","url":"https://alessiogonzalez.github.io/pouchvoice/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Alessio Gonzalez"}}</script>
+<link rel="stylesheet" href="web/familia.css">
 </head>
 <body data-voz="narrador">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -29,9 +31,11 @@
 </header>
 
 <main id="contenido">
+<div class="viaje" data-3d>
 <section class="portada" id="portada">
   <h1><span data-p>Esta</span> <span data-p>voz</span> <br><span data-p>no</span> <span data-p>existe.</span></h1>
   <p class="resto"><span data-p>La</span> <span data-p>he</span> <span data-p>creado</span> <span data-p>en</span> <span data-p>un</span> <span data-p>Mac,</span> <span data-p>a</span> <span data-p>partir</span> <span data-p>de</span> <span data-p>una</span> <span data-p>sola</span> <span data-p>frase.</span></p>
+  <div class="cabeza"><img src="web/cabeza.webp" alt="" width="720" height="856" decoding="async"></div>
   <div class="pista"><button id="oir" type="button" aria-label="Escuchar la frase"></button>
     <div id="onda" role="slider" tabindex="0" aria-label="Posición en la frase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
   <div class="ajustes">
@@ -43,10 +47,13 @@
 </section>
 
 <section class="que">
+  <div class="destino" aria-hidden="true"></div>
   <h2>Un estudio de voz que no sale de tu Mac</h2>
   <div><p>Diseña voces, lee textos largos y dobla vídeos sin cuenta, sin API y sin subir audio. Es gratis y de código abierto.</p>
   <a class="boton" href="#instalar">Instalar PouchVoice</a></div>
 </section>
+<canvas id="cabeza" aria-hidden="true"></canvas>
+</div>
 
 <section class="video">
   <video controls preload="none" playsinline width="1920" height="1080" poster="PouchVoice-poster.jpg"><source src="PouchVoice-video.mp4" type="video/mp4">Tu navegador no reproduce vídeo. <a href="PouchVoice-video.mp4">Descarga el vídeo</a>.</video>
@@ -59,10 +66,10 @@
   <h2>Seis órdenes</h2>
   <dl class="guion">
     <div><dt>Diseñar</dt><dd>Describe edad, acento y carácter. En unos 10 s tienes una voz nueva que se guarda y suena igual en cada texto.</dd><dd><code>pouchvoice disenar narrador "voz grave y cálida"</code></dd></div>
-    <div><dt>Clonar</dt><dd>Tu voz, o la de quien te autorice. Sin un permiso que diga quién y cómo, no guarda nada.</dd><dd><code>pouchvoice clonar mi-voz nota.m4a --permiso "…"</code></dd></div>
+    <div><dt>Clonar</dt><dd>Tu voz, o la de quien te autorice. Sin un permiso que diga quién y cómo, no guarda nada.</dd><dd><code>pouchvoice clonar mi-voz nota.m4a <span class="op">--permiso</span> "…"</code></dd></div>
     <div><dt>Leer</dt><dd>Parte los textos largos por frases y las une con pausas naturales.</dd><dd><code>pouchvoice decir narrador -f capitulo.txt -o cap.mp3</code></dd></div>
     <div><dt>Contar historias</dt><dd>Un guion con líneas «voz: texto». Cada línea vacía es una pausa y sale un solo archivo.</dd><dd><code>pouchvoice historia guion.txt -o historia.wav</code></dd></div>
-    <div><dt>Doblar</dt><dd>Cambia la voz de un vídeo o tradúcelo. Encaja cada frase en su tiempo y deja la música original debajo.</dd><dd><code>pouchvoice doblar trabajo/ --original --voz lucia --video v.mp4</code></dd></div>
+    <div><dt>Doblar</dt><dd>Cambia la voz de un vídeo o tradúcelo. Encaja cada frase en su tiempo y deja la música original debajo.</dd><dd><code>pouchvoice doblar trabajo/ <span class="op">--original</span> <span class="op">--voz</span> lucia <span class="op">--video</span> v.mp4</code></dd></div>
     <div><dt>Escuchar</dt><dd>Separa voz y música, transcribe y dice quién habla, con qué tono y a qué ritmo.</dd><dd><code>pouchvoice escuchar analizar video.mp4 -o trabajo/</code></dd></div>
   </dl>
 </section>
@@ -115,7 +122,7 @@ $ pouchvoice clonar mi-voz nota.m4a --permiso "Es mi voz, la grabé yo el 2026-1
   <h2>Instálalo con dos órdenes</h2>
   <p style="margin-top:1rem">Necesitas un Mac con chip de Apple, 16 GB de memoria y unos 18 GB libres para los modelos.</p>
   <ol>
-    <li><h3>Prepara el Mac</h3><p>Instala <a href="https://brew.sh">Homebrew</a>. PouchScribe, el transcriptor, todavía no es público: sin él puedes diseñar voces, leer y contar historias, pero no analizar vídeos, y para clonar tienes que escribir tú el texto con <code>--texto-ref</code>.</p></li>
+    <li><h3>Prepara el Mac</h3><p>Instala <a href="https://brew.sh">Homebrew</a>. PouchScribe, el transcriptor, todavía no es público: sin él puedes diseñar voces, leer y contar historias, pero no analizar vídeos, y para clonar tienes que escribir tú el texto con <code><span class="op">--texto-ref</span></code>.</p></li>
     <li><h3>Descarga e instala</h3><div class="orden"><code id="c1" tabindex="0">git clone https://github.com/AlessioGonzalez/pouchvoice.git ~/.claude/skills/pouchvoice
 bash ~/.claude/skills/pouchvoice/instalar.sh --modelos</code><button type="button" data-copia="c1">Copiar</button></div></li>
     <li><h3>Haz tu primera voz</h3><div class="orden"><code id="c2" tabindex="0">pouchvoice disenar narrador "voz grave y cálida"
@@ -134,6 +141,18 @@ pouchvoice decir narrador "Hola" -o hola.wav</code><button type="button" data-co
   <details><summary>¿Lo ha probado alguien más?</summary><p>Todavía no: las cifras son del autor en un solo equipo. Si lo replicas, abre una incidencia en GitHub con tu Mac y tus tiempos.</p></details>
   </div>
 </section>
+<section class="familia" data-actual="voz" aria-labelledby="familia-titulo">
+<h2 class="familia-titulo" id="familia-titulo"><span>Cuatro cartas,</span> <span>una casa</span></h2>
+<ul class="familia-mano">
+<li><a class="familia-carta" data-web="cerebro" href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M172 232h56a10 10 0 0 1 10 10v104a18 18 0 0 1-18 18h-40a18 18 0 0 1-18-18V242a10 10 0 0 1 10-10z" stroke-width="4"/><path d="M177 232v-40a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v40" stroke-width="3.4"/><path d="M187 200h9v13h-9zM204 200h9v13h-9z" stroke-width="2"/><path d="M172 248h56M174 344h52" stroke-width="1.2"/><path d="M186 298a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z" stroke-width="2"/><path d="M196 298a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z" stroke-width="4"/><path d="M64.9 338.3A148 52 -24.064227395494573 1 0 335.1 217.7A148 52 -24.064227395494573 1 0 64.9 338.3" stroke-width="1.8"/><path d="M77.9 190.8A150 46 35.523383298111035 1 0 322.1 365.2A150 46 35.523383298111035 1 0 77.9 190.8" stroke-width="1.4"/><path d="M82.6 266.2A118 40 5.729577951308232 1 0 317.4 289.8A118 40 5.729577951308232 1 0 82.6 266.2" stroke-width="1"/><path d="M328 222a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" stroke-width="3"/><path d="M67 214a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z" stroke-width="3"/><path d="M314 372a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z" stroke-width="3"/><path d="M83 352a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z" stroke-width="2.4"/><path d="M96 132q1.68 12.32 14 14q-12.32 1.68 -14 14q-1.68 -12.32 -14 -14q12.32 -1.68 14 -14zM312 131q1.08 7.92 9 9q-7.92 1.08 -9 9q-1.08 -7.92 -9 -9q7.92 -1.08 9 -9zM130 422q0.96 7.04 8 8q-7.04 0.96 -8 8q-0.96 -7.04 -8 -8q7.04 -0.96 8 -8zM282 407q1.56 11.44 13 13q-11.44 1.56 -13 13q-1.56 -11.44 -13 -13q11.44 -1.56 13 -13zM56 290q0.72 5.28 6 6q-5.28 0.72 -6 6q-0.72 -5.28 -6 -6q5.28 -0.72 6 -6z" stroke-width="1.8"/><path d="M96 146L150 128L232 140L312 140M130 430L204 452L282 420" stroke-width="0.9"/><text transform="translate(55 56) rotate(90)">Cerebro</text><text transform="translate(345 504) rotate(-90)">Cerebro</text></svg></span><span class="familia-nombre">Obsidian portable</span> <span class="familia-frase">Tu Obsidian en un USB, con las notas como universo 3D.</span></a></li>
+<li><a class="familia-carta" data-web="kit" href="https://alessiogonzalez.github.io/PouchKit/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M88 300a112 46 0 1 0 224 0a112 46 0 1 0 -224 0z" stroke-width="3.4"/><path d="M88 300v34c0 25 50 46 112 46s112-21 112-46v-34" stroke-width="3.4"/><path d="M122 270a78 32 0 1 0 156 0a78 32 0 1 0 -156 0z" stroke-width="3.4"/><path d="M122 270v24c0 18 35 32 78 32s78-14 78-32v-24" stroke-width="2.4"/><path d="M146 266a54 21 0 1 0 108 0a54 21 0 1 0 -108 0z" stroke-width="1.4"/><path d="M96 318v26M112 330v30M132 340v30M156 347v30M244 347v30M268 340v30M288 330v30M304 318v26" stroke-width="1"/><path d="M105.2 247.0L51.8 238.5M109.1 231.0L78.5 220.5M115.8 215.9L68.4 190.0M124.9 202.2L99.6 182.0M136.2 190.2L100.4 149.9M149.5 180.4L132.4 152.8M164.2 172.9L144.0 122.8M179.9 168.1L173.1 136.4M196.3 166.1L194.2 112.1M212.7 166.8L217.0 134.7M228.8 170.4L245.0 118.9M244.1 176.7L258.9 147.9M258.0 185.5L290.6 142.5M270.2 196.5L293.9 174.5M280.4 209.5L325.6 180.0M288.2 224.0L317.9 211.2M293.4 239.7L345.9 227.1" stroke-width="2.2"/><path d="M180 254l40 24M220 254l-40 24" stroke-width="5"/><path d="M88 420h224M118 434h164M150 448h100" stroke-width="1.2"/><text transform="translate(55 56) rotate(90)">Kit</text><text transform="translate(345 504) rotate(-90)">Kit</text></svg></span><span class="familia-nombre">PouchKit</span> <span class="familia-frase">Un clic en el botón rojo sale de toda la app.</span></a></li>
+<li><a class="familia-carta" data-web="brisa" href="https://alessiogonzalez.github.io/PouchBrisa/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M70 232h170c34 0 46-22 40-40-7-22-42-24-50-2-4 12 6 22 17 18" stroke-width="4"/><path d="M84 250h178c46 0 70 24 62 52-9 30-52 30-60 4-5-17 10-30 24-23" stroke-width="4"/><path d="M70 268h120c28 0 40 20 32 36-9 17-34 13-34-4" stroke-width="3"/><path d="M92 214h112M104 196h70M96 286h66M110 304h48M76 322h98c24 0 36 14 32 30-6 20-34 20-36 0" stroke-width="1.8"/><path d="M150 392c20-30 60-6 100-28l-8 26 22 10c-42 22-78-6-106 20z" stroke-width="3"/><path d="M164 396c18-14 48 0 74-14M172 408c20-10 44 2 68-6" stroke-width="1.1"/><path d="M122 150q10 6 8 20q-12-8-8-20zM296 356q14 0 20 12q-16 4-20-12zM298 142q4 12-6 20q-6-12 6-20z" stroke-width="2"/><text transform="translate(55 56) rotate(90)">Brisa</text><text transform="translate(345 504) rotate(-90)">Brisa</text></svg></span><span class="familia-nombre">PouchBrisa</span> <span class="familia-frase">Limpia tu Mac, solo lo que tú marques.</span></a></li>
+<li><a class="familia-carta" data-web="voz" href="https://alessiogonzalez.github.io/pouchvoice/"><span class="familia-naipe"><svg viewBox="0 0 400 560" aria-hidden="true" focusable="false"><path d="M58 22h284a36 36 0 0 0 36 36v444a36 36 0 0 0-36 36H58a36 36 0 0 0-36-36V58a36 36 0 0 0 36-36z" stroke-width="1.6"/><path d="M144 280a56 56 0 1 0 112 0a56 56 0 1 0 -112 0z" stroke-width="3.4"/><path d="M154 280a46 46 0 1 0 92 0a46 46 0 1 0 -92 0z" stroke-width="1"/><path d="M186 262v36M200 248v64M214 264v32" stroke-width="6"/><path d="M270.0 280.0L318.0 280.0M269.7 286.1L298.4 288.6M268.9 292.2L316.2 300.5M267.6 298.1L295.4 305.6M265.8 303.9L310.9 320.4M263.4 309.6L289.5 321.8M260.6 315.0L302.2 339.0M257.3 320.2L280.9 336.7M253.6 325.0L290.4 355.8M249.5 329.5L269.9 349.9M245.0 333.6L275.8 370.4M240.2 337.3L256.7 360.9M235.0 340.6L259.0 382.2M229.6 343.4L241.8 369.5M223.9 345.8L240.4 390.9M218.1 347.6L225.6 375.4M212.2 348.9L220.5 396.2M206.1 349.7L208.6 378.4M200.0 350.0L200.0 398.0M193.9 349.7L191.4 378.4M187.8 348.9L179.5 396.2M181.9 347.6L174.4 375.4M176.1 345.8L159.6 390.9M170.4 343.4L158.2 369.5M165.0 340.6L141.0 382.2M159.8 337.3L143.3 360.9M155.0 333.6L124.2 370.4M150.5 329.5L130.1 349.9M146.4 325.0L109.6 355.8M142.7 320.2L119.1 336.7M139.4 315.0L97.8 339.0M136.6 309.6L110.5 321.8M134.2 303.9L89.1 320.4M132.4 298.1L104.6 305.6M131.1 292.2L83.8 300.5M130.3 286.1L101.6 288.6M130.0 280.0L82.0 280.0M130.3 273.9L101.6 271.4M131.1 267.8L83.8 259.5M132.4 261.9L104.6 254.4M134.2 256.1L89.1 239.6M136.6 250.4L110.5 238.2M139.4 245.0L97.8 221.0M142.7 239.8L119.1 223.3M146.4 235.0L109.6 204.2M150.5 230.5L130.1 210.1M155.0 226.4L124.2 189.6M159.8 222.7L143.3 199.1M165.0 219.4L141.0 177.8M170.4 216.6L158.2 190.5M176.1 214.2L159.6 169.1M181.9 212.4L174.4 184.6M187.8 211.1L179.5 163.8M193.9 210.3L191.4 181.6M200.0 210.0L200.0 162.0M206.1 210.3L208.6 181.6M212.2 211.1L220.5 163.8M218.1 212.4L225.6 184.6M223.9 214.2L240.4 169.1M229.6 216.6L241.8 190.5M235.0 219.4L259.0 177.8M240.2 222.7L256.7 199.1M245.0 226.4L275.8 189.6M249.5 230.5L269.9 210.1M253.6 235.0L290.4 204.2M257.3 239.8L280.9 223.3M260.6 245.0L302.2 221.0M263.4 250.4L289.5 238.2M265.8 256.1L310.9 239.6M267.6 261.9L295.4 254.4M268.9 267.8L316.2 259.5M269.7 273.9L298.4 271.4" stroke-width="1.8"/><path d="M70 280a130 130 0 1 0 260 0a130 130 0 1 0 -260 0z" stroke-width="1.2"/><path d="M60 280a140 140 0 1 0 280 0a140 140 0 1 0 -280 0z" stroke-width="3"/><path d="M60 280c8-40 8-40 16 0s8 40 16 0M308 280c8-40 8-40 16 0s8 40 16 0" stroke-width="2.4"/><path d="M110 440q22-18 45 0t45 0t45 0t45 0" stroke-width="2"/><path d="M130 456q17-12 35 0t35 0t35 0t35 0" stroke-width="1"/><text transform="translate(55 56) rotate(90)">Voz</text><text transform="translate(345 504) rotate(-90)">Voz</text></svg></span><span class="familia-nombre">PouchVoice</span> <span class="familia-frase">Estudio de voz local para tu Mac.</span></a></li>
+</ul>
+<p class="familia-aqui" aria-hidden="true">Estás aquí</p>
+<p class="familia-pie" aria-hidden="true" data-base="Pulsa una carta para abrir su web.">Pulsa una carta para abrir su web.</p>
+</section>
+
 </main>
 
 <footer>
@@ -142,6 +161,9 @@ pouchvoice decir narrador "Hola" -o hola.wav</code><button type="button" data-co
   <nav aria-label="Pie"><a href="informe.html">Informe técnico</a><a href="replicar.html">Replicar</a><a href="https://alessiogonzalez.github.io/PouchKit/">PouchKit</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/">Obsidian portable</a><a href="https://alessiogonzalez.github.io/Portfolio/">Alessio Gonzalez</a></nav>
 </footer>
 <script src="web/muestras.js" defer></script>
+<script src="web/habla.js" defer></script>
 <script src="web/voz.js" defer></script>
+<script type="module" src="web/escena.js"></script>
+<script type="module" src="web/familia.js"></script>
 </body>
 </html>
