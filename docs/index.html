@@ -30,7 +30,7 @@
 
 <main id="contenido">
 <section class="portada" id="portada">
-  <h1><span data-p>Esta</span> <span data-p>voz</span><br><span data-p>no</span> <span data-p>existe.</span></h1>
+  <h1><span data-p>Esta</span> <span data-p>voz</span> <br><span data-p>no</span> <span data-p>existe.</span></h1>
   <p class="resto"><span data-p>La</span> <span data-p>he</span> <span data-p>creado</span> <span data-p>en</span> <span data-p>un</span> <span data-p>Mac,</span> <span data-p>a</span> <span data-p>partir</span> <span data-p>de</span> <span data-p>una</span> <span data-p>sola</span> <span data-p>frase.</span></p>
   <div class="pista"><button id="oir" type="button" aria-label="Escuchar la frase"></button>
     <div id="onda" role="slider" tabindex="0" aria-label="Posición en la frase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
@@ -50,8 +50,9 @@
 
 <section class="video">
   <video controls preload="none" playsinline width="1920" height="1080" poster="PouchVoice-poster.jpg"><source src="PouchVoice-video.mp4" type="video/mp4">Tu navegador no reproduce vídeo. <a href="PouchVoice-video.mp4">Descarga el vídeo</a>.</video>
-  <details><summary>Leer lo que dice el vídeo (66 s)</summary>
-  <ol><li>Esta voz no existe.</li><li>La ha creado PouchVoice, en este Mac, a partir de una sola frase.</li><li>Es un estudio de voz completo que funciona en local: sin cuenta, sin suscripción y sin enviar tu audio a ningún servidor.</li><li>Escucha cualquier vídeo: separa la voz de la música, transcribe cada palabra y reconoce quién habla.</li><li>Diseña voces nuevas solo con describirlas.</li><li>Y clona una voz únicamente con permiso: sin consentimiento por escrito, no empieza.</li><li>Lee textos largos, cuenta historias a varias voces y dobla vídeos, encajando cada frase en su sitio.</li><li>Todo sale listo para publicar.</li><li>PouchVoice. Tu estudio de voz, en local.</li></ol></details>
+  <details><summary>Leer lo que dice el vídeo (67 s)</summary>
+  <ol><li>Esta voz no existe.</li><li>La ha creado PouchVoice, en este Mac, a partir de una sola frase.</li><li>Es un estudio de voz completo que funciona en local: sin cuenta, sin suscripción y sin enviar tu audio a ningún servidor.</li><li>Escucha cualquier vídeo: separa la voz de la música, transcribe cada palabra y reconoce quién habla.</li><li>Diseña voces nuevas solo con describirlas.</li><li>Y clona una voz únicamente con permiso: sin consentimiento por escrito, no empieza.</li><li>Lee textos largos, cuenta historias a varias voces y dobla vídeos, encajando cada frase en su sitio.</li><li>Todo sale listo para publicar.</li><li>PouchVoice. Tu estudio de voz, en local.</li></ol>
+  <p>Las dos primeras frases las dice una voz diseñada. El resto, una voz clonada con permiso.</p></details>
 </section>
 
 <section id="funciones" style="padding-top:0">
@@ -94,7 +95,7 @@ $ pouchvoice clonar mi-voz nota.m4a --permiso "Es mi voz, la grabé yo el 2026-1
   <div class="ejes" aria-hidden="true"><span>0</span><span>1</span></div>
   <p class="nota">Los límites están en 0,40, 0,55 y 0,70 (coseno, modelo CAM++). Compara el timbre: no prueba la identidad de nadie.</p>
   <div class="par">
-    <figure><img src="figuras/escuchar.jpg" width="1280" height="720" loading="lazy" alt="Plano del vídeo: la mezcla separada en una pista de voz verde y otra de música azul, con la transcripción"><figcaption>La mezcla, separada en voz (verde) y música (azul). Plano del vídeo con cifras ilustrativas.</figcaption></figure>
+    <figure><img src="figuras/escuchar.jpg" width="1280" height="720" loading="lazy" alt="Plano del vídeo: la mezcla separada en una pista de voz negra y otra de música lila, con la transcripción"><figcaption>La mezcla, separada en voz (negro) y música (lila). Plano del vídeo; el parecido es el medido.</figcaption></figure>
     <figure><img src="figuras/clonar.jpg" width="1280" height="720" loading="lazy" alt="Plano del vídeo: la onda de una grabación con la ventana de 12 segundos que se usa como referencia"><figcaption>La ventana de 12 s que sirve de referencia para clonar.</figcaption></figure>
   </div>
 </section>
@@ -136,8 +137,9 @@ pouchvoice decir narrador "Hola" -o hola.wav</code><button type="button" data-co
 </main>
 
 <footer>
+  <p class="firma" aria-hidden="true"><i style="--n:0">P</i><i style="--n:1">o</i><i style="--n:2">u</i><i style="--n:3">c</i><i style="--n:4">h</i><i style="--n:5">V</i><i style="--n:6">o</i><i style="--n:7">i</i><i style="--n:8">c</i><i style="--n:9">e</i></p>
   <p>PouchVoice tiene licencia MIT y usa Qwen3-TTS (Apache 2.0).</p>
-  <nav aria-label="Pie"><a href="informe.html">Informe técnico</a><a href="replicar.html">Replicar</a><a href="https://alessiogonzalez.github.io/PouchKit/">PouchKit</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/Portfolio/">Alessio Gonzalez</a></nav>
+  <nav aria-label="Pie"><a href="informe.html">Informe técnico</a><a href="replicar.html">Replicar</a><a href="https://alessiogonzalez.github.io/PouchKit/">PouchKit</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/">Obsidian portable</a><a href="https://alessiogonzalez.github.io/Portfolio/">Alessio Gonzalez</a></nav>
 </footer>
 <script src="web/muestras.js" defer></script>
 <script src="web/voz.js" defer></script>

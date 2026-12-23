@@ -1,8 +1,8 @@
 # Estudio de voz local en macOS con Qwen3-TTS en MLX: diseño, clonación con permiso, lectura, historias, doblaje y escucha de vídeos sin cuenta ni API
 
-**Fecha:** 2026-12-13 · **Versión del informe:** 1.2 · **Autor:** Alessio Gonzalez · **Licencia:** MIT
+**Fecha:** 2026-12-23 · **Versión del informe:** 1.3 · **Autor:** Alessio Gonzalez · **Licencia:** MIT
 
-![Las ocho escenas del vídeo de PouchVoice, renderizado en local con su propia voz](figuras/escenas.jpg)
+![Las ocho escenas del vídeo de PouchVoice, renderizado en local con PouchVoice y PouchFrames](figuras/escenas.jpg)
 
 ## Resumen
 PouchVoice es un estudio de voz que funciona entero en un Mac con chip de Apple. Diseña voces a partir de una descripción, clona una voz solo con permiso escrito, lee textos largos, hace historias a varias voces, dobla vídeos y escucha audio: separa voz y música, transcribe y reconoce voces por su huella. El objetivo era cubrir en local las funciones habituales de un servicio de voz de pago, sin cuenta, sin API y sin enviar audio fuera del equipo.
@@ -202,14 +202,14 @@ bash video/generar.sh
 ```
 
 **Qué hace el script:**
-1. Genera cada frase de `video/narracion/guion.txt` con `pouchvoice decir narrador`.
+1. Lee `video/narracion/guion.txt` con dos voces. Las líneas 1 y 2 («Esta voz no existe») las dice `narrador`, una voz diseñada. El resto lo dice una voz clonada con permiso. Con `NARRA=narrador bash video/generar.sh` se usa solo la diseñada.
 2. Transcribe cada frase para saber cuándo suena cada palabra.
 3. `video/preparar.py` sintetiza la música y los efectos con numpy, a 100 BPM y con los cortes de escena sobre el pulso.
-4. PouchFrames convierte `video/con-voz.html` y `video/sin-voz.html` en MP4, fotograma a fotograma.
+4. PouchFrames convierte `video/video.html` en MP4, fotograma a fotograma, y ffmpeg prepara la copia para la web.
 
-Los paneles del vídeo están dibujados con código. Algunas cifras son ilustrativas, no medidas: la similitud 0,83 y 0,86, los 139 Hz y las 174 palabras/min.
+Los paneles del vídeo están dibujados con código. El parecido de 0,883 que aparece es el medido en la tabla 4.1. Las ondas son dibujos, salvo la de la escena «Diseña una voz», que sale de la primera frase.
 
-**Resultado esperado:** `video/salida/pouchvoice-con-voz.mp4` y `video/salida/pouchvoice-sin-voz.mp4`, de 66 s, 1920x1080 a 30 fps. **Comprobación:** `ffprobe` da 66,000 s y 1980 fotogramas.
+**Resultado esperado:** `docs/PouchVoice-video.mp4`, de 1920x1080 a 30 fps. **Comprobación:** con las voces del original, `ffprobe` da 67,200 s y 2016 fotogramas. Con otra voz la duración puede cambiar.
 
 **Punto de retorno:** `rm -rf video/salida video/linea.js video/audio`.
 
@@ -265,7 +265,7 @@ Todas las pruebas se hicieron el 2026-12-13 con `scripts/pruebas.sh` (Material S
 | Parecido con la voz más cercana que no es | 0,465 | coseno | Ídem, primera voz ajena de la lista |
 | Volumen integrado de las salidas | −13,9 a −14,2 | LUFS | `ffmpeg -af ebur128=peak=true`, 29 salidas |
 | Pico real de las salidas | −2,0 a −2,8 | dBTP | Ídem |
-| Render del vídeo de 66 s | 74,7 | s | `pouchframes render`, 5 procesos |
+| Render del vídeo de 67,2 s | 64,6 | s | `pouchframes render`, 5 procesos |
 
 ### 4.3 Figuras
 ![Figura 1. Escena de clonación del vídeo](figuras/clonar.jpg)
@@ -274,7 +274,7 @@ Todas las pruebas se hicieron el 2026-12-13 con `scripts/pruebas.sh` (Material S
 
 ![Figura 2. Escena de escucha del vídeo](figuras/escuchar.jpg)
 
-*Figura 2. La mezcla se separa en dos pistas, voz (verde) y música (azul). Debajo va la transcripción con el tiempo y el hablante de cada frase. Las cifras del panel «Voz reconocida» son ilustrativas; las medidas están en la tabla 4.2.*
+*Figura 2. La mezcla se separa en dos pistas, voz (negro) y música (lila). Debajo van la transcripción y el hablante reconocido, con su parecido medido.*
 
 ## 5. Discusión
 ### 5.1 Problemas encontrados
@@ -358,7 +358,7 @@ El código se escribió con ayuda de Claude Code. El diseño, las pruebas y las 
 ## Material suplementario
 - **S1.** `pouchvoice`, `scripts/voces.py` y `scripts/escuchar.py`: el comando y sus dos módulos.
 - **S2.** `instalar.sh`: instalación del entorno, los modelos y el comando.
-- **S3.** `video/`: guion, `preparar.py`, `escenas.js`, `estilos.css`, `con-voz.html`, `sin-voz.html` y `generar.sh` del vídeo.
+- **S3.** `video/`: guion, `preparar.py`, `escenas.js`, `estilos.css`, `video.html`, `cortar.py` y `generar.sh` del vídeo.
 - **S4.** `scripts/pruebas.sh`: las pruebas del apartado 4.
 - **S5.** `scripts/portada.py`: añade los botones, la instalación y el vídeo a la cabecera de esta página.
 - **S6.** `SKILL.md`: instrucciones para usarlo como skill de un agente de IA.
@@ -385,13 +385,14 @@ pouchvoice/
 └── video/
     ├── narracion/guion.txt
     ├── preparar.py · escenas.js · estilos.css
-    ├── con-voz.html · sin-voz.html
+    ├── video.html · cortar.py
     └── generar.sh
 ```
 
 ## Registro de cambios
 | Versión | Fecha | Cambios | Revisó |
 |---|---|---|---|
+| 1.3 | 2026-12-23 | Vídeo nuevo con la identidad de la web y dos voces; figuras y pasos de `video/` actualizados. Las medidas de análisis y doblaje siguen siendo del vídeo anterior, de 66 s | Autor, nivel R1 |
 | 1.2 | 2026-12-14 | Nueva web del proyecto en `docs/index.html`; el informe pasa a `docs/informe.html`. Guía para replicarlo desde cero (`docs/replicar.md`, HTML y PDF). Tamaño de los modelos de voz corregido en `SKILL.md`, `README.md` e `instalar.sh` (8,5 GB cada uno, no 3,5) | Autor, nivel R1 |
 | 1.1 | 2026-12-13 | Pico real corregido (P7 pasa a Superada y cubre 29 salidas). AAC con el codificador de Apple. Tope de duración por frase. `borrar` quita la huella. Pruebas repetidas con el código final | Autor, nivel R1 |
 | 1.0 | 2026-12-13 | Primera versión | Autor, nivel R1 |
