@@ -22,6 +22,7 @@
 <noscript><style>.pista,.ajustes,.orden:has(#orden){display:none}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PouchVoice","applicationCategory":"MultimediaApplication","operatingSystem":"macOS","description":"Estudio de voz local para Mac con chip de Apple: diseña, clona con permiso, lee, dobla y escucha vídeos.","license":"https://opensource.org/license/mit","url":"https://alessiogonzalez.github.io/pouchvoice/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Alessio Gonzalez"}}</script>
 <link rel="stylesheet" href="web/familia.css">
+<script>if(window.WebGL2RenderingContext&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("con-pared")</script>
 </head>
 <body data-voz="narrador">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -62,7 +63,8 @@
   <p>Las dos primeras frases las dice una voz diseñada. El resto, una voz clonada con permiso.</p></details>
 </section>
 
-<section id="funciones" style="padding-top:0">
+<section id="funciones">
+  <div class="escenario">
   <h2>Seis órdenes</h2>
   <dl class="guion">
     <div><dt>Diseñar</dt><dd>Describe edad, acento y carácter. En unos 10 s tienes una voz nueva que se guarda y suena igual en cada texto.</dd><dd><code>pouchvoice disenar narrador "voz grave y cálida"</code></dd></div>
@@ -72,6 +74,7 @@
     <div><dt>Doblar</dt><dd>Cambia la voz de un vídeo o tradúcelo. Encaja cada frase en su tiempo y deja la música original debajo.</dd><dd><code>pouchvoice doblar trabajo/ <span class="op">--original</span> <span class="op">--voz</span> lucia <span class="op">--video</span> v.mp4</code></dd></div>
     <div><dt>Escuchar</dt><dd>Separa voz y música, transcribe y dice quién habla, con qué tono y a qué ritmo.</dd><dd><code>pouchvoice escuchar analizar video.mp4 -o trabajo/</code></dd></div>
   </dl>
+  </div>
 </section>
 
 <section class="permiso" id="permiso">
