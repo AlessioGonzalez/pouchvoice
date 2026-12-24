@@ -79,3 +79,26 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const f = document.querySelector('.firma'); f.classList.add('espera');
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.classList.replace('espera', 'suena'); o.disconnect(); } }, {threshold: .5}).observe(f);
 }
+
+/* «Seis órdenes»: la pared de hornacinas llega cuando la sección se acerca. Sin WebGL o con movimiento reducido queda la lista. */
+(() => {
+  const sec = document.getElementById('funciones'), raiz = document.documentElement, calma = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!raiz.classList.contains('con-pared')) return;
+  const prueba = document.createElement('canvas').getContext('webgl2');
+  if (!prueba) { raiz.classList.remove('con-pared'); return; }
+  prueba.getExtension('WEBGL_lose_context')?.loseContext();
+  let pared = null, pidiendo = false, cerca = false, rota = false;
+  const lista = () => { rota = true; pared = null; raiz.classList.remove('con-pared'); };
+  const trae = async () => {
+    if (!cerca || pared || pidiendo || rota) return;
+    pidiendo = true;
+    try { const m = await import('./galeria.js'); pared = await m.monta(sec, lista); if (!pared && !rota) lista(); }
+    catch (e) { lista(); console.warn('Pared: se queda la lista', e); }
+    pidiendo = false;
+    if (!cerca && pared) { pared.quita(); pared = null; }
+  };
+  new IntersectionObserver(es => { cerca = es.at(-1).isIntersecting; trae(); }, {rootMargin: '100% 0px'}).observe(sec);
+  // Lejos se libera el contexto WebGL.
+  new IntersectionObserver(es => { if (!es.at(-1).isIntersecting && pared) { pared.quita(); pared = null; } }, {rootMargin: '160% 0px'}).observe(sec);
+  calma.addEventListener('change', () => { if (calma.matches) { pared?.quita(); lista(); } });
+})();
