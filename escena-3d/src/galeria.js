@@ -180,6 +180,18 @@ export async function monta(sec, falla) {
   }, op);
   addEventListener('keydown', e => { if (e.key === 'Escape' && abierta >= 0 && !sec.contains(document.activeElement)) cierra(); }, op);
   for (const ev of ['wheel', 'touchstart']) addEventListener(ev, suelta, pas);
+  // En vertical solo cabe una hornacina: si la página se para entre dos, encaja en la más cercana.
+  let parada = 0, dedos = 0;
+  const encaja = () => {
+    if (!vertical || dedos || agarre || guia || abierta >= 0 || !visible) return;
+    const a = (scrollY - arriba()) / alto * (N - 1), i = Math.round(a); if (a <= 0 || a >= N - 1 || Math.abs(a - i) * alto / (N - 1) < 2) return;
+    lleva(i);
+  };
+  const espera = () => { clearTimeout(parada); parada = setTimeout(encaja, 170); };
+  addEventListener('scroll', () => { if (!guia) espera(); }, pas);
+  addEventListener('touchstart', e => { dedos = e.touches.length; clearTimeout(parada); }, pas);
+  for (const ev of ['touchend', 'touchcancel']) addEventListener(ev, e => { dedos = e.touches.length; if (!dedos) espera(); }, pas);
+  corta.signal.addEventListener('abort', () => clearTimeout(parada));
 
   // Arrastre horizontal: en la pared la recorre; dentro de una hornacina gira la escultura.
   let agarre = null, camino = 0;
