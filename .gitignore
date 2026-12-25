@@ -8,3 +8,4 @@ video/narracion/tr/
 video/linea.js
 *.mp4
 !docs/PouchVoice-video.mp4
+!docs/web/pagina/*.mp4
